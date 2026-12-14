@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>What Am I Working On?</title>
 </head>
 
 <body>
@@ -87,6 +87,15 @@
         </svg>
     </a>
     <h2 contenteditable="true" data-placeholder="What are you working on?"></h2>
+    <script>
+        window.onload = function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const message = urlParams.get('message');
+            if (message) {
+                document.querySelector('h2').textContent = message;
+            }
+        }
+    </script>
 </body>
 
 </html>
