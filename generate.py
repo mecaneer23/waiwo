@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+
 """
-Generate a HTML file with what the user is working on. Open the file in a browser.
+Generate a HTML file with what the user is working on.
+Open the file in a browser.
 """
 
 from argparse import ArgumentParser, Namespace
@@ -35,7 +37,12 @@ def main() -> None:
     local_path.mkdir(exist_ok=True)
     filepath = local_path.joinpath(filename)
     with filepath.open("w", encoding="utf-8") as file:
-        file.write(generate_html(input_string, local_path.parent.joinpath("template.html")))
+        file.write(
+            generate_html(
+                input_string,
+                local_path.parent.joinpath("template.html"),
+            ),
+        )
     open_html(f"file://{filepath.resolve()}")
 
 
